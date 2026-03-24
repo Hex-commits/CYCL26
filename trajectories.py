@@ -1,21 +1,16 @@
-# /// script
-# requires-python = ">=3.10"
-# dependencies = [
-#     "contextily",
-#     "geopandas",
-#     "gpxpy",
-#     "matplotlib",
-#     "shapely",
-# ]
-# ///
-
 import gpxpy
 import geopandas as gpd
 from shapely.geometry import LineString
 import matplotlib.pyplot as plt
 import contextily as cx
+from pathlib import Path
 
-def plot_gpx_trajectory(gpx_path, out_transparent='trajectory_transparent.png', out_basemap='trajectory_basemap.png'):
+def plot_gpx_trajectory(gpx_path):
+    # Dynamically create output names using the input file's base name
+    base_name = Path(gpx_path).stem
+    out_transparent = f"{base_name}_transparent.png"
+    out_basemap = f"{base_name}_basemap.png"
+
     # 1. Parse the GPX file
     with open(gpx_path, 'r') as gpx_file:
         gpx = gpxpy.parse(gpx_file)
@@ -62,4 +57,6 @@ def plot_gpx_trajectory(gpx_path, out_transparent='trajectory_transparent.png', 
 
 # Replace 'your_route.gpx' with your actual file name
 if __name__ == "__main__":
-    plot_gpx_trajectory('data/Muenster_Bahnhof_Muenster.gpx')
+    plot_gpx_trajectory('data/promenade.gpx')
+    plot_gpx_trajectory('data/Aasee.gpx')
+    plot_gpx_trajectory('data/Schlossgarten_Muenster_Schlossgarten_Muenster.gpx')
